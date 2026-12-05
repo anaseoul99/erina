@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina 마이페이지</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
+  <nav>
+    <a href="index.html#colors">colours</a>
+    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
+    <span id="auth-slot"></span>
+  </nav>
+</header>
+<main>
+  <h1>마이페이지</h1>
+  <p id="who"></p>
+  <h1>구매 이력</h1>
+  <p id="empty" class="note">아직 주문이 없습니다.</p>
+  <table id="orders" hidden>
+    <thead><tr><th>시각</th><th>색</th><th>수량</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script src="shop.js?v=4"></script>
+<script>
+const me = Shop.user();
+if (!me) location.replace('login.html?next=mypage.html');
+else {
+  const member = Shop.members().find(m => m.userId === me.userId);
+  const who = member || me;
+  document.getElementById('who').textContent = [who.name, who.userId, who.email, who.phone, [who.zip, who.addr, who.addr2].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+  const rows = Shop.orders().filter(o => (me.userId && o.userId === me.userId) || (me.email && o.email === me.email));
+  document.getElementById('empty').hidden = rows.length > 0;
+  document.getElementById('orders').hidden = !rows.length;
+  document.querySelector('#orders tbody').innerHTML = rows.map(o => '<tr><td>' + new Date(o.at).toLocaleString('ko-KR', { hour12: false }) + '</td><td><i class="sw" style="background:' + o.hex + '"></i> ' + o.shade + '<br>' + o.ko + (o.finish ? '<br>' + o.finish : '') + '</td><td>' + (o.qty || 1) + '</td></tr>').join('');
+}
+</script>
+</body>
+</html>

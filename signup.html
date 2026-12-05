@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina 회원가입</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
+  <nav>
+    <a href="index.html#colors">colours</a>
+    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
+    <span id="auth-slot"></span>
+  </nav>
+</header>
+<main>
+  <h1>회원가입</h1>
+  <form id="form">
+    <h2>회원구분</h2>
+    <div class="choice">
+      <label><input type="radio" name="type" value="개인회원" checked> 개인회원</label>
+      <label><input type="radio" name="type" value="사업자"> 사업자·기관·단체</label>
+      <label><input type="radio" name="type" value="외국인"> 외국인회원</label>
+    </div>
+    <div id="biz" hidden>
+      <label>상호명<input name="company" autocomplete="organization"></label>
+      <label>사업자번호<input name="bizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+    </div>
+    <div id="foreign" hidden>
+      <label>이름(영문)<input name="nameEn" placeholder="이름 - 성" autocomplete="name"></label>
+      <label>국적<input name="nation" placeholder="국가/지역"></label>
+    </div>
+
+    <h2>기본정보</h2>
+    <label>이름<input name="name" required autocomplete="name"></label>
+    <label>아이디<input name="userId" required minlength="4" maxlength="16" pattern="[a-z0-9]{4,16}" autocomplete="username" placeholder="영문 소문자/숫자, 4~16자"></label>
+    <label>비밀번호<input name="pass" type="password" required minlength="8" maxlength="16" autocomplete="new-password" placeholder="영문 대소문자/숫자/특수문자 중 2가지 이상, 8~16자"></label>
+    <label>비밀번호 확인<input name="pass2" type="password" required minlength="8" maxlength="16" autocomplete="new-password"></label>
+    <label>비밀번호 확인 질문
+      <select name="hintQ" required>
+        <option value="">선택</option>
+        <option>기억에 남는 추억의 장소는?</option>
+        <option>자신의 인생 좌우명은?</option>
+        <option>자신의 보물 제1호는?</option>
+        <option>가장 기억에 남는 선생님 성함은?</option>
+        <option>추억하고 싶은 날짜가 있다면?</option>
+        <option>받았던 선물 중 기억에 남는 독특한 선물은?</option>
+        <option>유년시절 가장 생각나는 친구 이름은?</option>
+        <option>인상 깊게 읽은 책 이름은?</option>
+        <option>내가 좋아하는 캐릭터는?</option>
+      </select>
+    </label>
+    <label>비밀번호 확인 답변<input name="hintA" required></label>
+    <label>주소
+      <span class="ziprow">
+        <input name="zip" inputmode="numeric" placeholder="우편번호" autocomplete="postal-code" readonly>
+        <button type="button" id="find-zip">우편번호</button>
+      </span>
+      <input name="addr" placeholder="기본주소" autocomplete="address-line1" readonly>
+      <input name="addr2" placeholder="상세주소" autocomplete="address-line2">
+    </label>
+    <label>일반전화
+      <span class="phones"><input name="tel1" inputmode="numeric"><input name="tel2" inputmode="numeric"><input name="tel3" inputmode="numeric"></span>
+    </label>
+    <label>휴대전화
+      <span class="phones"><input name="phone1" value="010" inputmode="numeric" required><input name="phone2" inputmode="numeric" required><input name="phone3" inputmode="numeric" required></span>
+    </label>
+    <label>이메일<input name="email" type="email" required autocomplete="email"></label>
+    <div class="choice">
+      <span>평생회원</span>
+      <label><input type="radio" name="lifetime" value="동의함"> 동의함</label>
+      <label><input type="radio" name="lifetime" value="동의안함" checked> 동의안함</label>
+    </div>
+
+    <h2>추가정보</h2>
+    <label>별명<input name="nick"></label>
+    <div class="choice">
+      <span>성별</span>
+      <label><input type="radio" name="gender" value="남자"> 남자</label>
+      <label><input type="radio" name="gender" value="여자"> 여자</label>
+    </div>
+    <label>생년월일<input name="birth" type="date"></label>
+    <label>지역
+      <select name="region">
+        <option value="">선택</option>
+        <option>서울</option><option>경기</option><option>인천</option><option>강원</option>
+        <option>충남</option><option>충북</option><option>대전</option><option>세종</option>
+        <option>경북</option><option>경남</option><option>대구</option><option>부산</option><option>울산</option>
+        <option>전북</option><option>전남</option><option>광주</option><option>제주</option><option>해외</option>
+      </select>
+    </label>
+    <label><input type="checkbox" name="agree" required> 이용약관과 개인정보 수집에 동의합니다</label>
+    <button type="submit">가입하고 로그인</button>
+    <p id="err" class="err" hidden></p>
+    <p class="note">이미 계정이 있으면 <a id="to-login" href="login.html">로그인</a></p>
+  </form>
+</main>
+<div id="zip-pop" class="pop" hidden>
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="zip-title">
+    <div class="pop-bar"><span id="zip-title">우편번호 검색</span><button type="button" id="zip-close">닫기</button></div>
+    <div id="zip-frame"></div>
+  </div>
+</div>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="shop.js?v=4"></script>
+<script>
+document.getElementById('to-login').search = location.search;
+const form = document.getElementById('form');
+const err = document.getElementById('err');
+const provider = new URLSearchParams(location.search).get('provider');
+if (provider === 'naver' || provider === 'kakao') {
+  const note = document.createElement('p');
+  note.className = 'note';
+  note.textContent = (provider === 'naver' ? '네이버' : '카카오') + '로 들어오려면 먼저 회원정보를 입력해 주세요.';
+  form.prepend(note);
+}
+const zipPop = document.getElementById('zip-pop');
+const zipFrame = document.getElementById('zip-frame');
+function closeZip() { zipPop.hidden = true; zipFrame.replaceChildren(); }
+function openZip() {
+  zipPop.hidden = false;
+  zipFrame.replaceChildren();
+  if (!window.daum || !daum.Postcode) {
+    zipFrame.textContent = '우편번호 검색을 불러오지 못했습니다.';
+    return;
+  }
+  new daum.Postcode({
+    width: '100%',
+    height: '100%',
+    oncomplete(data) {
+      const road = data.roadAddress || data.autoRoadAddress;
+      form.zip.value = data.zonecode;
+      form.addr.value = road || data.jibunAddress || data.autoJibunAddress;
+      closeZip();
+      form.addr2.focus();
+    }
+  }).embed(zipFrame);
+}
+document.getElementById('find-zip').addEventListener('click', openZip);
+form.zip.addEventListener('click', openZip);
+document.getElementById('zip-close').addEventListener('click', closeZip);
+zipPop.addEventListener('click', e => { if (e.target === zipPop) closeZip(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !zipPop.hidden) closeZip(); });
+form.type.forEach(radio => radio.addEventListener('change', () => {
+  document.getElementById('biz').hidden = form.type.value !== '사업자';
+  document.getElementById('foreign').hidden = form.type.value !== '외국인';
+}));
+function kinds(pass) {
+  return [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(re => re.test(pass)).length;
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  err.hidden = true;
+  if (form.pass.value !== form.pass2.value) { err.hidden = false; err.textContent = '비밀번호 확인이 다릅니다.'; return; }
+  if (form.pass.value.length < 8 || form.pass.value.length > 16 || kinds(form.pass.value) < 2) {
+    err.hidden = false; err.textContent = '비밀번호는 8~16자, 영문 대소문자/숫자/특수문자 중 2가지 이상이어야 합니다.'; return;
+  }
+  const phone = [form.phone1.value, form.phone2.value, form.phone3.value].join('-');
+  const tel = [form.tel1.value, form.tel2.value, form.tel3.value].filter(Boolean).join('-');
+  const message = await Shop.signup({
+    type: form.type.value,
+    company: form.company.value.trim(),
+    bizNo: form.bizNo.value.trim(),
+    nameEn: form.nameEn.value.trim(),
+    nation: form.nation.value.trim(),
+    name: form.name.value.trim(),
+    userId: form.userId.value.trim().toLowerCase(),
+    pass: form.pass.value,
+    hintQ: form.hintQ.value,
+    hintA: form.hintA.value.trim(),
+    zip: form.zip.value.trim(),
+    addr: form.addr.value.trim(),
+    addr2: form.addr2.value.trim(),
+    tel, phone,
+    email: form.email.value.trim().toLowerCase(),
+    lifetime: form.lifetime.value,
+    nick: form.nick.value.trim(),
+    gender: form.gender.value,
+    birth: form.birth.value,
+    region: form.region.value,
+    provider: provider === 'naver' || provider === 'kakao' ? provider : ''
+  });
+  if (message) { err.hidden = false; err.textContent = message; return; }
+  location.href = Shop.safeNext('mypage.html');
+});
+</script>
+</body>
+</html>

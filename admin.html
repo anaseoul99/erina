@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina admin</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#555;--line:#e5e6e7}
+*{box-sizing:border-box}
+body{margin:10px;color:var(--ink);background:#fff;font:300 13px/1.7 'IBM Plex Mono','Noto Sans KR',monospace;letter-spacing:.04em}
+a{color:inherit}
+header,section{border:1px solid var(--line)}
+header{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+header a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+header img{height:18px;width:auto;display:block}
+h1{margin:0;font-weight:500;font-size:15px}
+section{border-top:0;padding:18px}
+h2{margin:0 0 12px;font-weight:500;font-size:15px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;font-weight:300;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#888}
+button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);padding:4px 8px;cursor:pointer}
+.empty{margin:0;color:#888}
+.sw{display:inline-block;width:12px;height:12px;border:1px solid #ddd;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">erina<img src="logo.png" alt=""></a>
+  <h1>admin</h1>
+</header>
+<section>
+  <h2>회원</h2>
+  <p id="members-empty" class="empty">아직 회원이 없습니다.</p>
+  <table id="members" hidden>
+    <thead><tr><th>이름</th><th>이메일</th><th>가입</th><th>주문</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<section>
+  <h2>구매 이력</h2>
+  <p id="orders-empty" class="empty">아직 주문이 없습니다.</p>
+  <table id="orders" hidden>
+    <thead><tr><th>시각</th><th>회원</th><th>색</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<script>
+const read=key=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
+const when=iso=>new Date(iso).toLocaleString('ko-KR',{hour12:false});
+function render(){
+  const members=read('erina-members');
+  const orders=read('erina-orders');
+  const mb=document.querySelector('#members tbody');
+  const ob=document.querySelector('#orders tbody');
+  mb.innerHTML=members.map(m=>'<tr><td>'+m.name+'</td><td>'+m.email+'</td><td>'+when(m.joined)+'</td><td>'+orders.filter(o=>o.email===m.email).length+'</td></tr>').join('');
+  ob.innerHTML=orders.map(o=>'<tr><td>'+when(o.at)+'</td><td>'+o.name+'<br>'+o.email+'</td><td><i class="sw" style="background:'+o.hex+'"></i>'+o.shade+' × '+(o.qty||1)+'<br>'+o.ko+' · '+o.hex+'</td><td><button type="button" data-id="'+o.id+'">삭제</button></td></tr>').join('');
+  document.getElementById('members').hidden=!members.length;
+  document.getElementById('members-empty').hidden=!!members.length;
+  document.getElementById('orders').hidden=!orders.length;
+  document.getElementById('orders-empty').hidden=!!orders.length;
+}
+document.getElementById('orders').addEventListener('click',e=>{
+  const b=e.target.closest('[data-id]');
+  if(!b)return;
+  const orders=read('erina-orders').filter(o=>o.id!==b.dataset.id);
+  localStorage.setItem('erina-orders',JSON.stringify(orders));
+  render();
+});
+render();
+</script>
+</body>
+</html>

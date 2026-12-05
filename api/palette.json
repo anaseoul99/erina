@@ -1,0 +1,242 @@
+[
+  {
+    "en": "Hanji blue",
+    "ko": "한지에 스며든 소라빛",
+    "hex": "#B7C2CC",
+    "sold": true
+  },
+  {
+    "en": "Violet ash",
+    "ko": "재를 머금은 연보라",
+    "hex": "#B9ADBF",
+    "sold": true
+  },
+  {
+    "en": "Pale mugwort",
+    "ko": "우윳빛이 감도는 쑥색",
+    "hex": "#C2C5AD",
+    "sold": true
+  },
+  {
+    "en": "White peach",
+    "ko": "복숭아빛 백색",
+    "hex": "#E6D7CF",
+    "sold": true
+  },
+  {
+    "en": "Ink veil",
+    "ko": "물에 번진 연한 먹빛",
+    "hex": "#A8AAB3",
+    "sold": true
+  },
+  {
+    "en": "Porcelain",
+    "ko": "빛을 머금은 백자",
+    "hex": "#E4E0D4",
+    "sold": true
+  },
+  {
+    "en": "Celadon milk",
+    "ko": "우유를 탄 청자",
+    "hex": "#C4D1CB",
+    "sold": true
+  },
+  {
+    "en": "Reed paper",
+    "ko": "마른 갈대빛",
+    "hex": "#D2C6B4",
+    "sold": true
+  },
+  {
+    "en": "Dried persimmon",
+    "ko": "볕에 마른 감",
+    "hex": "#C9A08C",
+    "sold": true
+  },
+  {
+    "en": "Faded plum",
+    "ko": "물이 빠진 자두",
+    "hex": "#CDB8B6",
+    "sold": true
+  },
+  {
+    "en": "Window water",
+    "ko": "창가의 물빛",
+    "hex": "#C9D4D6",
+    "sold": true
+  },
+  {
+    "en": "Lifted fog",
+    "ko": "걷힌 안개",
+    "hex": "#D5D8DA",
+    "sold": true
+  },
+  {
+    "en": "Shallow breath",
+    "ko": "얕은 숨",
+    "hex": "#C3C8CE",
+    "sold": false
+  },
+  {
+    "en": "Rain stone",
+    "ko": "비 갠 돌",
+    "hex": "#B7BCC2",
+    "sold": true
+  },
+  {
+    "en": "Early dawn",
+    "ko": "이른 새벽",
+    "hex": "#D8DDE2",
+    "sold": true
+  },
+  {
+    "en": "Cooled tea",
+    "ko": "식은 차",
+    "hex": "#C2BEB4",
+    "sold": false
+  },
+  {
+    "en": "Wet sand",
+    "ko": "젖은 모래",
+    "hex": "#D4CBBE",
+    "sold": false
+  },
+  {
+    "en": "Shade grass",
+    "ko": "그늘의 풀",
+    "hex": "#B7C0AE",
+    "sold": true
+  },
+  {
+    "en": "Pale apricot",
+    "ko": "옅은 살구",
+    "hex": "#E4CFC4",
+    "sold": true
+  },
+  {
+    "en": "Dried rose",
+    "ko": "마른 장미",
+    "hex": "#CDB4B0",
+    "sold": true
+  },
+  {
+    "en": "Evening smoke",
+    "ko": "저녁 연기",
+    "hex": "#B4AEB6",
+    "sold": true
+  },
+  {
+    "en": "Glass milk",
+    "ko": "유리 우유",
+    "hex": "#E7E4DC",
+    "sold": false
+  },
+  {
+    "en": "Deep celadon",
+    "ko": "깊은 청자",
+    "hex": "#A9BDB6",
+    "sold": false
+  },
+  {
+    "en": "Paper shadow",
+    "ko": "종이 그림자",
+    "hex": "#C8C6C0",
+    "sold": false
+  },
+  {
+    "en": "Warm ash",
+    "ko": "따뜻한 재",
+    "hex": "#CDBFB6",
+    "sold": false
+  },
+  {
+    "en": "Sea fog",
+    "ko": "바다 안개",
+    "hex": "#B9C7C9",
+    "sold": true
+  },
+  {
+    "en": "Loose ink",
+    "ko": "풀린 잉크",
+    "hex": "#9AA0A8",
+    "sold": false
+  },
+  {
+    "en": "Spring moss",
+    "ko": "봄 이끼",
+    "hex": "#C5CBB4",
+    "sold": true
+  },
+  {
+    "en": "Peach pit",
+    "ko": "복숭아 씨",
+    "hex": "#E0C8BC",
+    "sold": true
+  },
+  {
+    "en": "Moon soil",
+    "ko": "달빛 흙",
+    "hex": "#D9D0C4",
+    "sold": false
+  },
+  {
+    "en": "Cloudy lilac",
+    "ko": "흐린 라일락",
+    "hex": "#C8BFC8",
+    "sold": true
+  },
+  {
+    "en": "Washed sky",
+    "ko": "씻긴 하늘",
+    "hex": "#C3D0D8",
+    "sold": true
+  },
+  {
+    "en": "Low voice",
+    "ko": "낮은 목소리",
+    "hex": "#A7A9B0",
+    "sold": false
+  },
+  {
+    "en": "Sun edge",
+    "ko": "햇살 가장자리",
+    "hex": "#E6D9C8",
+    "sold": true
+  },
+  {
+    "en": "Old linen",
+    "ko": "오래된 린넨",
+    "hex": "#DDD6CB",
+    "sold": true
+  },
+  {
+    "en": "Green milk",
+    "ko": "초록 우유",
+    "hex": "#D2D8C8",
+    "sold": false
+  },
+  {
+    "en": "Dust light",
+    "ko": "먼지 빛",
+    "hex": "#D2CDC6",
+    "sold": false
+  },
+  {
+    "en": "Night white",
+    "ko": "밤의 흰",
+    "hex": "#D9D6E0",
+    "sold": false
+  },
+  {
+    "en": "Cooled blush",
+    "ko": "식은 홍조",
+    "hex": "#C9B0B0",
+    "sold": false
+  },
+  {
+    "en": "Dew stone",
+    "ko": "돌 위 이슬",
+    "hex": "#D5DDD8",
+    "sold": false
+  }
+]

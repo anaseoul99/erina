@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina 장바구니</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
+  <nav>
+    <a href="index.html#colors">colours</a>
+    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
+    <span id="auth-slot"></span>
+  </nav>
+</header>
+<main>
+  <h1>장바구니</h1>
+  <p id="empty" class="note">담긴 색이 없습니다.</p>
+  <div id="lines"></div>
+  <p class="note">결제 정보는 받지 않습니다. 구매하면 이 주문이 마이페이지에 남습니다.</p>
+  <button class="go" type="button" id="buy">구매하기</button>
+</main>
+<script src="shop.js?v=4"></script>
+<script src="find.js?v=5"></script>
+<script>
+const lines = document.getElementById('lines');
+const empty = document.getElementById('empty');
+function render() {
+  const rows = Object.entries(Shop.cart());
+  empty.hidden = rows.length > 0;
+  document.getElementById('buy').disabled = !rows.length;
+  lines.innerHTML = rows.map(([key, row]) => {
+    const pic = row.custom ? Find.bottle(row.hex) : '<img class="cart-pic" src="bottles/' + row.hex.slice(1).toLowerCase() + '.png" alt="' + row.shade + '">';
+    const tag = (row.custom ? '<br>제작' : '') + (row.finish ? '<br>' + row.finish : '');
+    return '<div class="line">' + pic + '<span>' + row.shade + '<br>' + row.ko + tag + '</span><span class="qty"><button type="button" data-key="' + key + '" data-d="-1">−</button>' + row.qty + '<button type="button" data-key="' + key + '" data-d="1">+</button></span><button type="button" data-key="' + key + '" data-d="0">빼기</button></div>';
+  }).join('');
+}
+lines.addEventListener('click', e => {
+  const b = e.target.closest('[data-key]');
+  if (!b) return;
+  const row = Shop.cart()[b.dataset.key];
+  const next = b.dataset.d === '0' ? 0 : row.qty + (+b.dataset.d);
+  Shop.setQty(b.dataset.key, next);
+  render();
+});
+document.getElementById('buy').onclick = () => {
+  if (Shop.checkout()) location.href = 'mypage.html';
+};
+render();
+</script>
+</body>
+</html>

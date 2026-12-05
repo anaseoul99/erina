@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina 제작</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
+  <nav>
+    <a href="index.html#colors">colours</a>
+    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
+    <span id="auth-slot"></span>
+  </nav>
+</header>
+<main>
+  <div class="make" id="make" hidden>
+    <div id="pic"></div>
+    <div>
+      <h1 id="en"></h1>
+      <p class="ko" id="ko"></p>
+      <p class="note" id="why"></p>
+      <p class="note">이 컬러는 재고가 없어 주문제작 하셔야 합니다.</p>
+      <p class="note" id="code"></p>
+      <p class="finish" id="finish"></p>
+      <button class="go" type="button" id="order">제작 주문</button>
+    </div>
+  </div>
+  <p id="bad" class="note" hidden>색을 다시 찾아 주세요.</p>
+</main>
+<script src="shop.js?v=4"></script>
+<script src="find.js?v=5"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const hex = q.get('hex') || '';
+const en = q.get('en') || '';
+const ko = q.get('ko') || '';
+const ok = /^#[0-9a-fA-F]{6}$/.test(hex) && en && ko;
+document.getElementById('bad').hidden = ok;
+document.getElementById('make').hidden = !ok;
+if (ok) {
+  const pic = document.getElementById('pic');
+  const fin = Find.finish(hex);
+  document.documentElement.style.setProperty('--shade', hex);
+  pic.innerHTML = Find.bottle(hex) + '<img alt="' + ko + '를 바른 손">';
+  Find.paint(hex, pic.querySelector('img'), fin.id);
+  document.getElementById('en').textContent = en;
+  document.getElementById('ko').textContent = ko;
+  document.getElementById('why').textContent = q.get('why') || '';
+  document.getElementById('code').textContent = hex.toUpperCase();
+  document.getElementById('finish').textContent = fin.name + '. ' + fin.why;
+  document.getElementById('order').onclick = () => {
+    Shop.add({ shade: en, ko, hex, custom: true, finish: fin.name }, 1);
+    location.href = 'cart.html';
+  };
+}
+</script>
+</body>
+</html>

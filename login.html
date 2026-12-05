@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina 로그인</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
+  <nav>
+    <a href="index.html#colors">colours</a>
+    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
+    <span id="auth-slot"></span>
+  </nav>
+</header>
+<main>
+  <h1>로그인</h1>
+  <div class="sns">
+    <button type="button" id="naver"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#03C75A" d="M1 1h5.2l3.6 6.4V1H15v14h-5.2L6.2 8.6V15H1z"/></svg>네이버 로그인</button>
+    <button type="button" id="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3C1E1E" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.2 4.7 6.6L6 21.2l4.4-2.4c.5.1 1 .1 1.6.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오 로그인</button>
+  </div>
+  <p class="note">카카오·네이버 키 연동 전이라 이 브라우저에서만 로그인됩니다.</p>
+  <form id="form">
+    <label>아이디<input name="userId" required autocomplete="username"></label>
+    <label>비밀번호<input name="pass" type="password" required autocomplete="current-password"></label>
+    <button type="submit">로그인</button>
+    <p id="err" class="err" hidden></p>
+    <p class="note"><a id="to-signup" href="signup.html">회원가입</a></p>
+  </form>
+</main>
+<script src="shop.js?v=4"></script>
+<script>
+document.getElementById('to-signup').search = '?next=' + encodeURIComponent(Shop.safeNext('mypage.html'));
+const form = document.getElementById('form');
+const err = document.getElementById('err');
+function enter() { location.href = Shop.safeNext('mypage.html'); }
+function social(provider) {
+  if (Shop.social(provider)) { enter(); return; }
+  location.href = 'signup.html?provider=' + provider + '&next=' + encodeURIComponent(Shop.safeNext('mypage.html'));
+}
+document.getElementById('kakao').onclick = () => social('kakao');
+document.getElementById('naver').onclick = () => social('naver');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const message = await Shop.login(form.userId.value, form.pass.value);
+  if (message) { err.hidden = false; err.textContent = message; return; }
+  enter();
+});
+</script>
+</body>
+</html>
