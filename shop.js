@@ -47,17 +47,50 @@ const Shop = (() => {
     return 'ER-' + day + '-' + String(now.getTime()).slice(-4);
   }
   const count = () => Object.values(cart()).reduce((sum, row) => sum + (+row.qty || 0), 0);
+  const ico = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.8 12 4.2l8 6.6V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16.2 16.2 4.4 4.4"/></svg>',
+    cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 8.2h11.6l-1 11.2H7.2z"/><path d="M9 8.2V7a3 3 0 0 1 6 0v1.2"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.1" r="3.15"/><path d="M5.4 19.3c.85-3.15 3.35-4.9 6.6-4.9s5.75 1.75 6.6 4.9"/></svg>',
+    join: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8.1" r="3.15"/><path d="M3.8 19.3c.75-3.15 3.05-4.9 6.2-4.9 1.25 0 2.4.28 3.35.82"/><path d="M17.2 11.2v6.2M14.1 14.3h6.2"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.05"/><circle cx="17.15" cy="6.85" r="1" fill="currentColor" stroke="none"/></svg>'
+  };
+  function onHome() {
+    const path = location.pathname;
+    return path.endsWith('/') || path.endsWith('/index.html');
+  }
+  function focusAsk() {
+    const field = document.querySelector('#ask textarea');
+    if (!field) return false;
+    field.scrollIntoView({ block: 'center' });
+    field.focus();
+    return true;
+  }
+  function paintNav() {
+    const nav = document.querySelector('header nav');
+    if (!nav || nav.dataset.icons === '1') return;
+    nav.dataset.icons = '1';
+    nav.innerHTML = '<a class="ico" href="index.html" aria-label="홈">' + ico.home + '</a>'
+      + '<a class="ico" href="index.html#ask" aria-label="색 찾기" data-search>' + ico.search + '</a>'
+      + '<a class="ico" href="cart.html" aria-label="장바구니">' + ico.cart + '<span data-cart-count>0</span></a>'
+      + '<span id="auth-slot"></span>'
+      + '<a class="ico" href="https://www.instagram.com/aanda.seoul/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">' + ico.ig + '</a>';
+    nav.querySelector('[data-search]').addEventListener('click', e => {
+      if (!onHome()) return;
+      e.preventDefault();
+      if (!focusAsk()) location.hash = 'ask';
+    });
+  }
   function paint() {
     members();
+    paintNav();
     document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = count(); });
     const slot = document.getElementById('auth-slot');
     if (!slot) return;
     const me = user();
     slot.innerHTML = me
-      ? '<a href="mypage.html">마이페이지</a><button type="button" id="logout">로그아웃</button>'
-      : '<a href="login.html">로그인</a><a href="signup.html">회원가입</a>';
-    const out = document.getElementById('logout');
-    if (out) out.onclick = () => { localStorage.removeItem(keys.user); location.href = 'index.html'; };
+      ? '<a class="ico" href="mypage.html" aria-label="마이페이지">' + ico.user + '</a>'
+      : '<a class="ico" href="login.html" aria-label="로그인·회원가입">' + ico.user + '</a>';
   }
   function add(item, n) {
     const box = cart();
@@ -169,6 +202,25 @@ const Shop = (() => {
     write(keys.members, list);
     return '';
   }
-  document.addEventListener('DOMContentLoaded', paint);
+  function fitHead() {
+    const head = document.querySelector('header');
+    if (!head) return;
+    document.body.style.paddingTop = (head.offsetHeight + 20) + 'px';
+  }
+  function fitFoot() {
+    const foot = document.querySelector('footer');
+    if (!foot) return;
+    document.body.style.paddingBottom = (foot.offsetHeight + 20) + 'px';
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    paint();
+    fitHead();
+    fitFoot();
+    if (location.hash === '#ask') {
+      const wait = setInterval(() => { if (focusAsk()) clearInterval(wait); }, 50);
+      setTimeout(() => clearInterval(wait), 4000);
+    }
+  });
+  window.addEventListener('resize', () => { fitHead(); fitFoot(); });
   return { cart, user, members, orders, add, setQty, signup, login, social, checkout, placeOrder, saveProfile, changePass, paint, safeNext };
 })();

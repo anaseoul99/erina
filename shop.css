@@ -1,14 +1,20 @@
 :root{--ink:#555;--line:#e5e6e7;--shade:#B7C2CC}
 *{box-sizing:border-box}
-body{margin:10px;color:var(--ink);background:#fff;font:300 13px/1.7 'IBM Plex Mono','Noto Sans KR',monospace;letter-spacing:.04em}
+html{background:#fff}
+body{margin:10px;padding-top:64px;padding-bottom:120px;color:var(--ink);background:#fff;font:300 13px/1.7 'IBM Plex Mono','Noto Sans KR',monospace;letter-spacing:.04em}
 a,button{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
-header{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);padding:8px 14px}
-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{position:fixed;left:0;right:0;top:0;z-index:4;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;border:0;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 18px 8px;background:#fff}
+nav{display:flex;flex-wrap:nowrap;gap:16px;align-items:center}
+nav .ico{display:grid;place-items:center;position:relative;width:28px;height:28px;color:#8d8d8d;padding:0}
+nav .ico svg{width:22px;height:22px;display:block}
+nav .ico:hover,nav .ico:focus-visible{color:#555}
+nav [data-cart-count]{position:absolute;top:-3px;right:-5px;font-size:10px;line-height:1;color:#555}
 #auth-slot{display:contents}
 .logo{display:inline-flex;align-items:center;gap:8px;font-size:24px;letter-spacing:.15em;font-weight:200}
 .logo img{height:22px;width:auto;display:block}
-main{border:1px solid var(--line);border-top:0;padding:24px}
+main{border:1px solid var(--line);padding:24px}
 h1{margin:0 0 18px;font-weight:500;font-size:15px}
+#join{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:72px}
 form{display:grid;gap:10px;max-width:520px}
 input,select{border:1px solid var(--line);padding:8px 10px;font:inherit;color:inherit;background:#fff}
 label{display:grid;gap:4px}
@@ -47,6 +53,8 @@ form button,.go{border:1px solid var(--line);padding:8px 12px;width:fit-content}
 table{width:100%;border-collapse:collapse}
 td,th{text-align:left;font-weight:300;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:#888}
-footer{padding:18px;border:1px solid var(--line);border-top:0}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;padding:8px 18px calc(8px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:11px;line-height:1.35;letter-spacing:.02em;color:#888}
 footer p{margin:0}
-footer .biz{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font-size:11px;line-height:1.5;color:#888}footer .biz a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer .biz{display:contents}
+footer .biz a,footer p a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){footer{font-size:9px;gap:1px 6px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));letter-spacing:0}}

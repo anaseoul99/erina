@@ -2,81 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>erina 회원가입</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina 회원가입"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/signup.html"><meta property="og:image" content="https://erina-one.vercel.app/og-main.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina 회원가입"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og-main.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
+<title>erina 회원가입</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shop.css">
+<script>
+const next = new URLSearchParams(location.search);
+location.replace('login.html' + (next.toString() ? '?' + next.toString() : '') + '#join');
+</script>
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
-  <nav>
-    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
-    <span id="auth-slot"></span>
-  </nav>
-</header>
-<main>
-  <h1>회원가입</h1>
-  <p class="note">카카오·네이버로 시작하거나, 이메일로 가입해 주세요.</p>
-  <div class="sns">
-    <button type="button" id="kakao">카카오로 시작</button>
-    <button type="button" id="naver">네이버로 시작</button>
-  </div>
-  <form id="form">
-    <label>이름<input name="name" required autocomplete="name"></label>
-    <label>이메일<input name="email" type="email" required autocomplete="email"></label>
-    <label>휴대폰<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01012345678"></label>
-    <label>비밀번호<input name="pass" type="password" required minlength="8" autocomplete="new-password" placeholder="영문과 숫자를 포함해 8자 이상"></label>
-    <label>비밀번호 확인<input name="pass2" type="password" required minlength="8" autocomplete="new-password"></label>
-    <label class="check"><input type="checkbox" name="terms" required> 이용약관에 동의합니다 <a href="terms.html">보기</a></label>
-    <label class="check"><input type="checkbox" name="privacy" required> 개인정보 수집 및 이용에 동의합니다 <a href="privacy.html">보기</a></label>
-    <label class="check"><input type="checkbox" name="news"> 혜택·소식 이메일 수신</label>
-    <button type="submit">가입하기</button>
-    <p id="err" class="err" hidden></p>
-    <p class="note">이미 계정이 있으면 <a id="to-login" href="login.html">로그인</a></p>
-  </form>
-</main>
-<script src="shop.js?v=5"></script>
-<script>
-document.getElementById('to-login').search = location.search;
-const form = document.getElementById('form');
-const err = document.getElementById('err');
-const provider = new URLSearchParams(location.search).get('provider');
-if (provider === 'naver' || provider === 'kakao') {
-  const note = document.createElement('p');
-  note.className = 'note';
-  note.textContent = (provider === 'naver' ? '네이버' : '카카오') + '로 들어오려면 먼저 회원정보를 입력해 주세요.';
-  form.prepend(note);
-}
-function social(next) {
-  location.href = 'signup.html?provider=' + next + '&next=' + encodeURIComponent(Shop.safeNext('mypage.html'));
-}
-document.getElementById('kakao').onclick = () => social('kakao');
-document.getElementById('naver').onclick = () => social('naver');
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  err.hidden = true;
-  if (form.pass.value !== form.pass2.value) { err.hidden = false; err.textContent = '비밀번호 확인이 다릅니다.'; return; }
-  if (form.pass.value.length < 8 || !/[A-Za-z]/.test(form.pass.value) || !/[0-9]/.test(form.pass.value)) {
-    err.hidden = false; err.textContent = '비밀번호는 영문과 숫자를 포함해 8자 이상이어야 합니다.'; return;
-  }
-  const email = form.email.value.trim().toLowerCase();
-  const message = await Shop.signup({
-    name: form.name.value.trim(),
-    email,
-    userId: email,
-    phone: form.phone.value.trim(),
-    pass: form.pass.value,
-    news: form.news.checked,
-    provider: provider === 'naver' || provider === 'kakao' ? provider : ''
-  });
-  if (message) { err.hidden = false; err.textContent = message; return; }
-  location.href = Shop.safeNext('mypage.html');
-});
-</script>
-<footer><p>@2027 copyright a&amp;a</p><p class="biz"><span>상호 아앤아(a&amp;a)</span><span>대표 Jiun</span><span>서울 서초구 반포대로 333</span><span>02-749-2026</span><span>hello@aanda.seoul</span><span>사업자 832-77-00622</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8327700622" target="_blank" rel="noopener noreferrer">사업자정보확인</a><span>호스팅 Vercel Inc.</span></p></footer>
+<p><a href="login.html#join">회원가입</a></p>
 </body>
 </html>

@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>erina 마이페이지</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina 마이페이지"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/mypage.html"><meta property="og:image" content="https://erina-one.vercel.app/og-main.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina 마이페이지"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og-main.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
+<title>erina 마이페이지</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina 마이페이지"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/mypage.html"><meta property="og:image" content="https://erina-one.vercel.app/og-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina 마이페이지"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og-share.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 a&amp;a의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="shop.css?v=6">
 </head>
 <body>
 <header>
@@ -27,6 +27,7 @@
     <label class="check"><input type="checkbox" name="news"> 혜택·소식 이메일 수신</label>
     <button type="submit">저장</button>
     <p id="saved" class="note" hidden>저장했습니다.</p>
+    <button type="button" id="logout">로그아웃</button>
   </form>
   <form id="pass">
     <h1>비밀번호</h1>
@@ -42,7 +43,7 @@
     <tbody></tbody>
   </table>
 </main>
-<script src="shop.js?v=5"></script>
+<script src="shop.js?v=8"></script>
 <script>
 const me = Shop.user();
 if (!me) location.replace('login.html?next=mypage.html');
@@ -53,6 +54,7 @@ else {
   profile.email.value = member.email || '';
   profile.phone.value = member.phone || '';
   profile.news.checked = !!member.news;
+  document.getElementById('logout').onclick = () => { localStorage.removeItem('erina-user'); location.href = 'index.html'; };
   profile.addEventListener('submit', async e => {
     e.preventDefault();
     const message = await Shop.saveProfile({ name: profile.name.value.trim(), phone: profile.phone.value.trim(), news: profile.news.checked });
@@ -81,6 +83,6 @@ else {
   }).join('');
 }
 </script>
-<footer><p>@2027 copyright a&amp;a</p><p class="biz"><span>상호 아앤아(a&amp;a)</span><span>대표 Jiun</span><span>서울 서초구 반포대로 333</span><span>02-749-2026</span><span>hello@aanda.seoul</span><span>사업자 832-77-00622</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8327700622" target="_blank" rel="noopener noreferrer">사업자정보확인</a><span>호스팅 Vercel Inc.</span></p></footer>
+<footer><p>@2027 a&amp;a</p><p class="biz"><span>아앤아(a&amp;a)</span><span>대표 Jiun</span><span>서울 서초구 반포대로 333</span><span>02-749-2026</span><span>hello@aanda.seoul</span><span>832-77-00622</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8327700622" target="_blank" rel="noopener noreferrer">사업자정보확인</a><span>Vercel Inc.</span></p></footer>
 </body>
 </html>
