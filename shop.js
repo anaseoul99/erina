@@ -41,6 +41,11 @@ const Shop = (() => {
     return kept;
   }
   const orders = () => read(keys.orders) || [];
+  function orderNo() {
+    const now = new Date();
+    const day = String(now.getFullYear()) + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+    return 'ER-' + day + '-' + String(now.getTime()).slice(-4);
+  }
   const count = () => Object.values(cart()).reduce((sum, row) => sum + (+row.qty || 0), 0);
   function paint() {
     members();
@@ -76,20 +81,21 @@ const Shop = (() => {
   }
   function safeNext(fallback) {
     const next = new URLSearchParams(location.search).get('next') || fallback;
-    return ['index.html', 'cart.html', 'mypage.html'].includes(next) ? next : fallback;
+    return ['index.html', 'cart.html', 'mypage.html', 'checkout.html', 'order.html'].includes(next) ? next : fallback;
   }
   async function signup(profile) {
     const list = members();
     const email = (profile.email || '').trim().toLowerCase();
     const userId = (profile.userId || '').trim().toLowerCase();
-    if (!/^[a-z0-9]{4,16}$/.test(userId)) return '아이디는 영문 소문자와 숫자 4~16자입니다.';
-    if (list.some(m => m.userId === userId)) return '이미 사용 중인 아이디입니다.';
-    if (email && list.some(m => m.email === email)) return '이미 가입된 이메일입니다.';
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return '이메일을 확인해 주세요.';
+    if (list.some(m => m.email === email || m.userId === email)) return '이미 가입된 이메일입니다.';
+    if (userId && userId !== email && list.some(m => m.userId === userId)) return '이미 사용 중인 아이디입니다.';
     const provider = profile.provider === 'naver' || profile.provider === 'kakao' ? profile.provider : '';
     const { pass, hintA, ...rest } = profile;
-    list.push({ id: crypto.randomUUID(), ...rest, provider, email, userId, pass: await hash(pass), hintA: hintA ? await hash(hintA) : '', joined: new Date().toISOString() });
+    const id = userId || email;
+    list.push({ id: crypto.randomUUID(), ...rest, provider, email, userId: id, pass: await hash(pass), hintA: hintA ? await hash(hintA) : '', joined: new Date().toISOString() });
     write(keys.members, list);
-    write(keys.user, { name: profile.name, email, userId });
+    write(keys.user, { name: profile.name, email, userId: id });
     return '';
   }
   async function login(userId, pass) {
@@ -107,18 +113,62 @@ const Shop = (() => {
   }
   function checkout() {
     const me = user();
-    if (!me) { location.href = 'login.html?next=cart.html'; return false; }
+    if (!me) { location.href = 'login.html?next=checkout.html'; return false; }
+    location.href = 'checkout.html';
+    return false;
+  }
+  function placeOrder(ship) {
     const lines = Object.values(cart()).filter(row => row.qty > 0);
-    if (!lines.length) return false;
-    const member = members().find(m => m.email === me.email);
+    if (!lines.length) return '';
+    const me = user();
+    const member = me ? members().find(m => m.email === me.email) : null;
+    const order = {
+      id: crypto.randomUUID(),
+      no: orderNo(),
+      at: new Date().toISOString(),
+      status: '결제 확인 전',
+      pay: '토스페이먼츠',
+      memberId: member ? member.id : '',
+      userId: me ? me.userId || '' : '',
+      name: ship.name,
+      email: ship.email,
+      phone: ship.phone,
+      zip: ship.zip,
+      addr: ship.addr,
+      addr2: ship.addr2,
+      memo: ship.memo || '',
+      lines: lines.map(row => ({ shade: row.shade, ko: row.ko, hex: row.hex, finish: row.finish || '', qty: row.qty, custom: !!row.custom }))
+    };
     const list = orders();
-    for (const row of lines) {
-      list.unshift({ id: crypto.randomUUID(), memberId: member ? member.id : '', userId: me.userId || '', name: me.name, email: me.email || '', shade: row.shade, ko: row.ko, hex: row.hex, finish: row.finish || '', qty: row.qty, at: new Date().toISOString() });
-    }
+    list.unshift(order);
     write(keys.orders, list);
     write(keys.cart, {});
-    return true;
+    sessionStorage.setItem('erina-last-order', order.no);
+    return order.no;
+  }
+  async function saveProfile(next) {
+    const me = user();
+    if (!me) return '로그인이 필요합니다.';
+    const list = members();
+    const member = list.find(m => m.email === me.email);
+    if (!member) return '회원 정보가 없습니다.';
+    member.name = next.name;
+    member.phone = next.phone;
+    member.news = !!next.news;
+    write(keys.members, list);
+    write(keys.user, { name: member.name, email: member.email, userId: member.userId });
+    return '';
+  }
+  async function changePass(current, next) {
+    const me = user();
+    if (!me) return '로그인이 필요합니다.';
+    const list = members();
+    const member = list.find(m => m.email === me.email);
+    if (!member || member.pass !== await hash(current)) return '현재 비밀번호가 다릅니다.';
+    member.pass = await hash(next);
+    write(keys.members, list);
+    return '';
   }
   document.addEventListener('DOMContentLoaded', paint);
-  return { cart, user, members, orders, add, setQty, signup, login, social, checkout, paint, safeNext };
+  return { cart, user, members, orders, add, setQty, signup, login, social, checkout, placeOrder, saveProfile, changePass, paint, safeNext };
 })();

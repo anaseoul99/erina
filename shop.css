@@ -12,6 +12,8 @@ h1{margin:0 0 18px;font-weight:500;font-size:15px}
 form{display:grid;gap:10px;max-width:520px}
 input,select{border:1px solid var(--line);padding:8px 10px;font:inherit;color:inherit;background:#fff}
 label{display:grid;gap:4px}
+label.check{display:flex;align-items:center;gap:8px}
+label.check input{width:auto}
 form h2{margin:14px 0 0;font-weight:500;font-size:13px}
 .choice,.phones{display:flex;flex-wrap:wrap;gap:8px}
 .phones input{width:88px}
@@ -45,3 +47,6 @@ form button,.go{border:1px solid var(--line);padding:8px 12px;width:fit-content}
 table{width:100%;border-collapse:collapse}
 td,th{text-align:left;font-weight:300;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:#888}
+footer{padding:18px;border:1px solid var(--line);border-top:0}
+footer p{margin:0}
+footer .biz{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font-size:11px;line-height:1.5;color:#888}footer .biz a{color:inherit;text-decoration:underline;text-underline-offset:2px}

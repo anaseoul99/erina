@@ -114,7 +114,33 @@ globalThis.Find = (() => {
     }
   ];
 
+  function applyStored() {
+    let list = null;
+    try { list = JSON.parse(localStorage.getItem('erina-colors') || 'null'); } catch (e) { list = null; }
+    if (!Array.isArray(list) || !list.length) return;
+    const sold = new Set();
+    list.forEach(item => {
+      if (!item || !/^#[0-9a-fA-F]{6}$/.test(item.hex || '')) return;
+      const hex = item.hex.toUpperCase();
+      const found = palette.find(color => color.hex.toUpperCase() === hex);
+      const keys = [item.en, item.ko].filter(Boolean).map(name => String(name).toLowerCase());
+      if (found) {
+        found.en = item.en || found.en;
+        found.ko = item.ko || found.ko;
+        found.sold = item.sold !== false;
+        found.keys = [...new Set([...(found.keys || []), ...keys])];
+      } else if (item.sold !== false) {
+        palette.push({ en: item.en, ko: item.ko, hex: item.hex, sold: true, keys });
+      }
+      if (item.sold !== false) sold.add(hex);
+    });
+    palette.forEach(color => {
+      if (color.sold && !sold.has(color.hex.toUpperCase())) color.sold = false;
+    });
+  }
+
   function read(text) {
+    applyStored();
     const q = (text || '').trim().toLowerCase();
     if (!q) return null;
     const thing = things.find(item => item.keys.some(key => q.includes(key)));

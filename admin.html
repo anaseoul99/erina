@@ -2,76 +2,404 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>erina admin</title>
+<title>erina admin</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina admin"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/admin.html"><meta property="og:image" content="https://erina-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina admin"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#555;--line:#e5e6e7}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 body{margin:10px;color:var(--ink);background:#fff;font:300 13px/1.7 'IBM Plex Mono','Noto Sans KR',monospace;letter-spacing:.04em}
-a{color:inherit}
-header,section{border:1px solid var(--line)}
-header{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
-header a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-header img{height:18px;width:auto;display:block}
-h1{margin:0;font-weight:500;font-size:15px}
-section{border-top:0;padding:18px}
+button,a,input,select{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--line);padding:6px 10px;cursor:pointer}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 12px}
+h1{margin:0;font-weight:400;font-size:28px;letter-spacing:.04em}
 h2{margin:0 0 12px;font-weight:500;font-size:15px}
+.lock{display:grid;gap:8px;max-width:360px;margin-top:28px}
+.lock input, .q, select, textarea, .side input, .side textarea, .side select{border:0;border-bottom:1px solid var(--line);padding:8px 0;background:transparent;width:100%}
+textarea{min-height:72px;resize:vertical}
+.miss{color:#955}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav button[aria-pressed="true"], .filters button[aria-pressed="true"]{border-color:#555}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;font-weight:300;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;font-weight:300;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:#888}
-button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);padding:4px 8px;cursor:pointer}
-.empty{margin:0;color:#888}
 .sw{display:inline-block;width:12px;height:12px;border:1px solid #ddd;margin-right:6px;vertical-align:-1px}
+.side{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;max-width:420px}
+.side input[type=checkbox]{width:auto}
+.check{display:flex;align-items:center;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats div{border-top:1px solid var(--line);padding-top:8px}
+.stats strong{display:block;font-weight:500;font-size:22px}
+.note{color:#888}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr} table{display:block;overflow:auto}}
 </style>
 </head>
 <body>
 <header>
-  <a href="index.html">erina<img src="logo.png" alt=""></a>
-  <h1>admin</h1>
+  <h1>erina admin</h1>
+  <button type="button" id="lock" hidden>잠금</button>
 </header>
-<section>
-  <h2>회원</h2>
-  <p id="members-empty" class="empty">아직 회원이 없습니다.</p>
-  <table id="members" hidden>
-    <thead><tr><th>이름</th><th>이메일</th><th>가입</th><th>주문</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</section>
-<section>
-  <h2>구매 이력</h2>
-  <p id="orders-empty" class="empty">아직 주문이 없습니다.</p>
-  <table id="orders" hidden>
-    <thead><tr><th>시각</th><th>회원</th><th>색</th><th></th></tr></thead>
-    <tbody></tbody>
-  </table>
-</section>
+<form class="lock" id="gate">
+  <h2>login</h2>
+  <label>비밀번호<input id="key" type="password" autocomplete="current-password" autofocus></label>
+  <p class="miss" id="miss" hidden>다시 입력해주세요.</p>
+  <button type="submit">열기</button>
+</form>
+<div id="desk" hidden>
+  <nav>
+    <button type="button" data-view="colors" aria-pressed="false">상품 색</button>
+    <button type="button" data-view="members" aria-pressed="true">회원가입</button>
+    <button type="button" data-view="orders" aria-pressed="false">주문</button>
+    <button type="button" data-view="stats" aria-pressed="false">통계</button>
+  </nav>
+  <section id="colors-view" hidden>
+    <input class="q" id="color-q" type="search" placeholder="이름, hex" autocomplete="off">
+    <p class="note" id="color-count"></p>
+    <table>
+      <thead><tr><th></th><th>영어</th><th>한글</th><th>hex</th><th>판매</th></tr></thead>
+      <tbody id="color-rows"></tbody>
+    </table>
+    <form class="side" id="color-edit" hidden>
+      <h2 id="color-title">색 수정</h2>
+      <label>영어 이름<input name="en" required></label>
+      <label>한글 이름<input name="ko" required></label>
+      <label>hex<input name="hex" required pattern="#[0-9A-Fa-f]{6}" placeholder="#E4E0D4"></label>
+      <label>손 사진
+        <select name="hand">
+          <option>hands/hanji.jpg</option>
+          <option>hands/violet.jpg</option>
+          <option>hands/mugwort.jpg</option>
+          <option>hands/peach.jpg</option>
+          <option>hands/ink.jpg</option>
+          <option>hands/porcelain.jpg</option>
+          <option>hands/celadon.jpg</option>
+          <option>hands/reed.jpg</option>
+          <option>hands/persimmon.jpg</option>
+          <option>hands/plum.jpg</option>
+        </select>
+      </label>
+      <label>설명<textarea name="note"></textarea></label>
+      <label class="check"><input type="checkbox" name="sold" checked> 판매</label>
+      <button type="submit">저장</button>
+      <button type="button" id="color-del">삭제</button>
+      <button type="button" id="color-close">닫기</button>
+      <p class="miss" id="color-miss" hidden></p>
+    </form>
+    <p class="filters"><button type="button" id="color-add">색 추가</button><button type="button" id="color-reset">기본 색으로</button></p>
+    <p class="note">이 브라우저의 상품 목록을 바꿉니다. 다른 브라우저에는 기본 색이 그대로 보입니다.</p>
+  </section>
+  <section id="members-view">
+    <input class="q" id="member-q" type="search" placeholder="이름, 아이디, 휴대폰" autocomplete="off">
+    <p class="note" id="member-count"></p>
+    <table>
+      <thead><tr><th>이름</th><th>구매내역</th><th>아이디</th><th>휴대폰</th><th>경로</th><th>상태</th><th>가입일</th></tr></thead>
+      <tbody id="member-rows"></tbody>
+    </table>
+    <form class="side" id="member-edit" hidden>
+      <h2>회원정보수정</h2>
+      <label>이름<input name="name" required></label>
+      <label>휴대폰<input name="phone"></label>
+      <label>상태
+        <select name="status">
+          <option value="active">활동</option>
+          <option value="dormant">휴면</option>
+          <option value="withdrawn">탈퇴</option>
+        </select>
+      </label>
+      <button type="submit">저장</button>
+      <button type="button" id="member-del">삭제</button>
+      <button type="button" id="member-close">닫기</button>
+    </form>
+  </section>
+  <section id="orders-view" hidden>
+    <input class="q" id="order-q" type="search" placeholder="주문번호, 이름, 휴대폰, 상품" autocomplete="off">
+    <div class="filters" id="filters"></div>
+    <p class="note" id="order-count"></p>
+    <table>
+      <thead><tr><th>주문번호</th><th>주문일</th><th>주문자</th><th>상품</th><th>결제</th><th>처리</th></tr></thead>
+      <tbody id="order-rows"></tbody>
+    </table>
+    <form class="side" id="order-edit" hidden>
+      <h2 id="order-title">주문</h2>
+      <p id="order-who" class="note"></p>
+      <p id="order-addr"></p>
+      <label>택배사
+        <select name="carrier">
+          <option value="">고르기</option>
+          <option>CJ대한통운</option>
+          <option>한진택배</option>
+          <option>롯데택배</option>
+          <option>우체국택배</option>
+          <option>로젠택배</option>
+          <option>경동택배</option>
+        </select>
+      </label>
+      <label>송장번호<input name="tracking" inputmode="numeric" autocomplete="off"></label>
+      <button type="submit" id="order-next"></button>
+      <button type="button" id="order-ship" hidden>발송 완료</button>
+      <button type="button" id="order-cancel">취소</button>
+      <button type="button" id="order-close">닫기</button>
+    </form>
+  </section>
+  <section id="stats-view" hidden>
+    <h2>통계</h2>
+    <p class="note">가입과 주문은 이 브라우저에 쌓인 기록입니다. 날짜는 서울 기준입니다.</p>
+    <div class="stats" id="stats"></div>
+    <h2>최근 주문</h2>
+    <table>
+      <thead><tr><th>번호</th><th>시각</th><th>구성</th><th>상태</th></tr></thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </section>
+</div>
 <script>
-const read=key=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
-const when=iso=>new Date(iso).toLocaleString('ko-KR',{hour12:false});
-function render(){
-  const members=read('erina-members');
-  const orders=read('erina-orders');
-  const mb=document.querySelector('#members tbody');
-  const ob=document.querySelector('#orders tbody');
-  mb.innerHTML=members.map(m=>'<tr><td>'+m.name+'</td><td>'+m.email+'</td><td>'+when(m.joined)+'</td><td>'+orders.filter(o=>o.email===m.email).length+'</td></tr>').join('');
-  ob.innerHTML=orders.map(o=>'<tr><td>'+when(o.at)+'</td><td>'+o.name+'<br>'+o.email+'</td><td><i class="sw" style="background:'+o.hex+'"></i>'+o.shade+' × '+(o.qty||1)+'<br>'+o.ko+' · '+o.hex+'</td><td><button type="button" data-id="'+o.id+'">삭제</button></td></tr>').join('');
-  document.getElementById('members').hidden=!members.length;
-  document.getElementById('members-empty').hidden=!!members.length;
-  document.getElementById('orders').hidden=!orders.length;
-  document.getElementById('orders-empty').hidden=!!orders.length;
+const KEY = '4739ee3bd29e4f415da8ba9298a087e0fdc9c61378420ba8fbbab298bd74c4df';
+const read = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } };
+const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+const when = iso => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('ko-KR', { hour12: false }); };
+const statusName = s => ({ awaiting: '입금대기', paid: '결제완료', preparing: '상품준비중', shipped: '발송완료', delivered: '배송완료', cancelled: '취소' }[s] || '입금대기');
+const statusOf = o => o.status === '결제 확인 전' || !o.status || o.status === '주문' ? 'awaiting' : o.status;
+const memberStatus = m => m.status === 'dormant' ? '휴면' : m.status === 'withdrawn' ? '탈퇴' : '활동';
+const pathName = m => m.provider === 'kakao' ? '카카오' : m.provider === 'naver' ? '네이버' : '이메일';
+const linesOf = o => o.lines || [{ shade: o.shade, ko: o.ko, hex: o.hex, qty: o.qty || 1, finish: o.finish }];
+const itemsText = o => linesOf(o).map(row => (row.shade || '') + ' × ' + (row.qty || 1)).join(', ');
+let view = 'members';
+let colors = [];
+let colorIndex = -1;
+let memberEmail = '';
+let orderId = '';
+let filter = 'all';
+
+async function hash(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-document.getElementById('orders').addEventListener('click',e=>{
-  const b=e.target.closest('[data-id]');
-  if(!b)return;
-  const orders=read('erina-orders').filter(o=>o.id!==b.dataset.id);
-  localStorage.setItem('erina-orders',JSON.stringify(orders));
+function show(name) {
+  view = name;
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name ? 'true' : 'false'));
+  document.getElementById('colors-view').hidden = name !== 'colors';
+  document.getElementById('members-view').hidden = name !== 'members';
+  document.getElementById('orders-view').hidden = name !== 'orders';
+  document.getElementById('stats-view').hidden = name !== 'stats';
   render();
+}
+function renderMembers() {
+  const q = document.getElementById('member-q').value.trim().toLowerCase();
+  const orders = read('erina-orders');
+  const members = read('erina-members').filter(m => !q || [m.name, m.userId, m.email, m.phone].join(' ').toLowerCase().includes(q));
+  document.getElementById('member-count').textContent = '회원가입 ' + members.length + '명';
+  document.getElementById('member-rows').innerHTML = members.length ? members.map(m => {
+    const n = orders.filter(o => o.email === m.email).length;
+    return '<tr><td><button type="button" data-member="' + m.email + '">' + (m.name || '') + '</button></td><td><button type="button" data-buy="' + m.email + '">' + n + '</button></td><td>' + (m.userId || m.email || '') + '</td><td>' + (m.phone || '') + '</td><td>' + pathName(m) + '</td><td>' + memberStatus(m) + '</td><td>' + when(m.joined) + '</td></tr>';
+  }).join('') : '<tr><td colspan="7">' + (q ? '맞는 회원이 없습니다.' : '아직 가입이 없습니다.') + '</td></tr>';
+}
+function renderOrders() {
+  const q = document.getElementById('order-q').value.trim().toLowerCase();
+  const buyer = document.getElementById('order-q').dataset.buyer || '';
+  let orders = read('erina-orders');
+  if (buyer) orders = orders.filter(o => o.email === buyer);
+  if (filter !== 'all') orders = orders.filter(o => statusOf(o) === filter);
+  if (q) orders = orders.filter(o => [o.no, o.name, o.phone, o.email, itemsText(o)].join(' ').toLowerCase().includes(q));
+  document.getElementById('order-count').textContent = '주문 ' + orders.length + '건';
+  document.getElementById('order-rows').innerHTML = orders.length ? orders.map(o => '<tr><td><button type="button" data-order="' + o.id + '">' + (o.no || o.id) + '</button></td><td>' + when(o.at) + '</td><td>' + (o.name || '이름 없음') + '<br>' + (o.phone || '') + '</td><td>' + itemsText(o) + '</td><td>' + (o.pay || '토스페이먼츠') + '</td><td>' + statusName(statusOf(o)) + '</td></tr>').join('') : '<tr><td colspan="6">' + (q || filter !== 'all' || buyer ? '맞는 주문이 없습니다.' : '아직 주문이 없습니다.') + '</td></tr>';
+}
+function renderStats() {
+  const members = read('erina-members');
+  const orders = read('erina-orders');
+  const sold = orders.filter(o => statusOf(o) !== 'cancelled').reduce((sum, o) => sum + linesOf(o).reduce((n, row) => n + (+row.qty || 0), 0), 0);
+  document.getElementById('stats').innerHTML = '<div><span>가입</span><strong>' + members.length + '</strong></div><div><span>주문</span><strong>' + orders.length + '</strong></div><div><span>판매</span><strong>' + sold + '개</strong></div><div><span>취소</span><strong>' + orders.filter(o => statusOf(o) === 'cancelled').length + '</strong></div>';
+  document.getElementById('recent').innerHTML = orders.slice(0, 8).map(o => '<tr><td>' + (o.no || '') + '</td><td>' + when(o.at) + '</td><td>' + itemsText(o) + '</td><td>' + statusName(statusOf(o)) + '</td></tr>').join('') || '<tr><td colspan="4">아직 주문이 없습니다.</td></tr>';
+}
+function render() {
+  if (view === 'colors') renderColors();
+  if (view === 'members') renderMembers();
+  if (view === 'orders') renderOrders();
+  if (view === 'stats') renderStats();
+}
+function openDesk() {
+  document.getElementById('gate').hidden = true;
+  document.getElementById('desk').hidden = false;
+  document.getElementById('lock').hidden = false;
+  sessionStorage.setItem('erina-admin', '1');
+  show('members');
+}
+document.getElementById('gate').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ok = await hash(document.getElementById('key').value) === KEY;
+  document.getElementById('miss').hidden = ok;
+  if (ok) openDesk();
 });
-render();
+document.getElementById('lock').onclick = () => { sessionStorage.removeItem('erina-admin'); location.reload(); };
+document.querySelector('nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (!b) return;
+  if (b.dataset.view === 'orders') document.getElementById('order-q').dataset.buyer = '';
+  show(b.dataset.view);
+});
+document.getElementById('member-q').addEventListener('input', renderMembers);
+document.getElementById('order-q').addEventListener('input', renderOrders);
+document.getElementById('filters').innerHTML = [['all','전체'],['awaiting','입금대기'],['paid','결제완료'],['preparing','상품준비중'],['shipped','발송완료'],['delivered','배송완료']].map(([id, label]) => '<button type="button" data-filter="' + id + '" aria-pressed="' + (id === 'all') + '">' + label + '</button>').join('');
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-filter]');
+  if (!b) return;
+  filter = b.dataset.filter;
+  document.querySelectorAll('#filters button').forEach(btn => btn.setAttribute('aria-pressed', btn === b ? 'true' : 'false'));
+  renderOrders();
+});
+document.getElementById('member-rows').addEventListener('click', e => {
+  const buy = e.target.closest('[data-buy]');
+  if (buy) {
+    document.getElementById('order-q').dataset.buyer = buy.dataset.buy;
+    document.getElementById('order-q').value = '';
+    show('orders');
+    return;
+  }
+  const b = e.target.closest('[data-member]');
+  if (!b) return;
+  const m = read('erina-members').find(row => row.email === b.dataset.member);
+  if (!m) return;
+  memberEmail = m.email;
+  const form = document.getElementById('member-edit');
+  form.hidden = false;
+  form.name.value = m.name || '';
+  form.phone.value = m.phone || '';
+  form.status.value = m.status === 'dormant' || m.status === 'withdrawn' ? m.status : 'active';
+});
+document.getElementById('member-edit').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const list = read('erina-members');
+  const m = list.find(row => row.email === memberEmail);
+  if (!m) return;
+  m.name = form.name.value.trim();
+  m.phone = form.phone.value.trim();
+  m.status = form.status.value;
+  write('erina-members', list);
+  renderMembers();
+});
+document.getElementById('member-del').onclick = () => {
+  write('erina-members', read('erina-members').filter(m => m.email !== memberEmail));
+  document.getElementById('member-edit').hidden = true;
+  renderMembers();
+};
+document.getElementById('member-close').onclick = () => { document.getElementById('member-edit').hidden = true; };
+function openOrder(id) {
+  const o = read('erina-orders').find(row => row.id === id);
+  if (!o) return;
+  orderId = id;
+  const form = document.getElementById('order-edit');
+  const st = statusOf(o);
+  form.hidden = false;
+  document.getElementById('order-title').textContent = o.no || '주문';
+  document.getElementById('order-who').textContent = [o.name, o.phone, o.email].filter(Boolean).join(' · ');
+  document.getElementById('order-addr').textContent = [o.zip, o.addr, o.addr2, o.memo].filter(Boolean).join(' ');
+  form.carrier.value = o.carrier || '';
+  form.tracking.value = o.tracking || '';
+  const next = document.getElementById('order-next');
+  next.hidden = !(st === 'awaiting' || st === 'paid' || st === 'shipped');
+  next.textContent = st === 'awaiting' ? '입금확인' : st === 'paid' ? '상품준비' : '배송완료';
+  document.getElementById('order-ship').hidden = st !== 'preparing';
+  document.getElementById('order-cancel').hidden = st === 'delivered' || st === 'cancelled' || st === 'shipped';
+}
+document.getElementById('order-rows').addEventListener('click', e => {
+  const b = e.target.closest('[data-order]');
+  if (b) openOrder(b.dataset.order);
+});
+function saveOrder(mut) {
+  const list = read('erina-orders');
+  const o = list.find(row => row.id === orderId);
+  if (!o) return;
+  mut(o);
+  write('erina-orders', list);
+  renderOrders();
+  openOrder(orderId);
+}
+document.getElementById('order-edit').addEventListener('submit', e => {
+  e.preventDefault();
+  saveOrder(o => {
+    const st = statusOf(o);
+    o.status = st === 'awaiting' ? 'paid' : st === 'paid' ? 'preparing' : st === 'shipped' ? 'delivered' : st;
+  });
+});
+document.getElementById('order-ship').onclick = () => {
+  const form = document.getElementById('order-edit');
+  if (!form.carrier.value || !form.tracking.value.trim()) return;
+  saveOrder(o => { o.carrier = form.carrier.value; o.tracking = form.tracking.value.trim(); o.status = 'shipped'; });
+};
+document.getElementById('order-cancel').onclick = () => {
+  if (!confirm('주문을 취소할까요?')) return;
+  saveOrder(o => { o.status = 'cancelled'; });
+};
+document.getElementById('order-close').onclick = () => { document.getElementById('order-edit').hidden = true; };
+function saveColors() { write('erina-colors', colors); renderColors(); }
+function openColor(index) {
+  colorIndex = index;
+  const form = document.getElementById('color-edit');
+  const color = index >= 0 ? colors[index] : { en: '', ko: '', hex: '#', hand: 'hands/porcelain.jpg', note: '', sold: true };
+  form.hidden = false;
+  document.getElementById('color-title').textContent = index >= 0 ? '색 수정' : '색 추가';
+  form.en.value = color.en || '';
+  form.ko.value = color.ko || '';
+  form.hex.value = color.hex || '#';
+  form.hand.value = color.hand || 'hands/porcelain.jpg';
+  form.note.value = color.note || '';
+  form.sold.checked = color.sold !== false;
+}
+function renderColors() {
+  const q = document.getElementById('color-q').value.trim().toLowerCase();
+  const rows = colors.map((color, index) => ({ color, index })).filter(row => !q || [row.color.en, row.color.ko, row.color.hex].join(' ').toLowerCase().includes(q));
+  document.getElementById('color-count').textContent = '판매 ' + colors.filter(color => color.sold !== false).length + '색 · 전체 ' + colors.length + '색';
+  document.getElementById('color-rows').innerHTML = rows.length ? rows.map(row => '<tr><td><i class="sw" style="background:' + row.color.hex + '"></i></td><td><button type="button" data-color="' + row.index + '">' + row.color.en + '</button></td><td>' + row.color.ko + '</td><td>' + row.color.hex + '</td><td>' + (row.color.sold === false ? '숨김' : '판매') + '</td></tr>').join('') : '<tr><td colspan="5">맞는 색이 없습니다.</td></tr>';
+}
+async function loadColorList() {
+  try { colors = JSON.parse(localStorage.getItem('erina-colors') || 'null'); } catch (e) { colors = null; }
+  if (!Array.isArray(colors) || !colors.length) {
+    const res = await fetch('colors.json');
+    colors = await res.json();
+  }
+}
+document.getElementById('color-q').addEventListener('input', renderColors);
+document.getElementById('color-rows').addEventListener('click', e => {
+  const b = e.target.closest('[data-color]');
+  if (b) openColor(+b.dataset.color);
+});
+document.getElementById('color-add').onclick = () => openColor(-1);
+document.getElementById('color-close').onclick = () => { document.getElementById('color-edit').hidden = true; };
+document.getElementById('color-edit').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const hex = form.hex.value.trim().toUpperCase();
+  const miss = document.getElementById('color-miss');
+  if (!/^#[0-9A-F]{6}$/.test(hex)) { miss.hidden = false; miss.textContent = 'hex는 #과 여섯 자리입니다.'; return; }
+  if (colors.some((color, index) => color.hex.toUpperCase() === hex && index !== colorIndex)) { miss.hidden = false; miss.textContent = '같은 hex가 이미 있습니다.'; return; }
+  miss.hidden = true;
+  const next = { en: form.en.value.trim(), ko: form.ko.value.trim(), hex, hand: form.hand.value, note: form.note.value.trim(), sold: form.sold.checked };
+  if (colorIndex >= 0) colors[colorIndex] = next;
+  else { colors.push(next); colorIndex = colors.length - 1; }
+  saveColors();
+  openColor(colorIndex);
+});
+document.getElementById('color-del').onclick = () => {
+  if (colorIndex < 0) { document.getElementById('color-edit').hidden = true; return; }
+  if (!confirm('이 색을 삭제할까요?')) return;
+  colors.splice(colorIndex, 1);
+  document.getElementById('color-edit').hidden = true;
+  saveColors();
+};
+document.getElementById('color-reset').onclick = async () => {
+  if (!confirm('기본 색으로 되돌릴까요?')) return;
+  localStorage.removeItem('erina-colors');
+  colors = await (await fetch('colors.json')).json();
+  document.getElementById('color-edit').hidden = true;
+  renderColors();
+};
+loadColorList();
+if (sessionStorage.getItem('erina-admin') === '1') openDesk();
 </script>
 </body>
 </html>

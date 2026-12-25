@@ -1,0 +1,202 @@
+[
+  {
+    "en": "Hanji blue",
+    "ko": "한지에 스며든 소라빛",
+    "hex": "#B7C2CC",
+    "hand": "hands/hanji.jpg",
+    "note": "젖은 한지가 마르기 직전의 소라. 푸른기보다 종이의 회색이 먼저 남는다. 한 겹은 거의 맨손이고, 두 겹에서야 색이 앉는다.",
+    "sold": true
+  },
+  {
+    "en": "Violet ash",
+    "ko": "재를 머금은 연보라",
+    "hex": "#B9ADBF",
+    "hand": "hands/violet.jpg",
+    "note": "재를 얇게 푼 연보라. 차갑지도 따뜻하지도 않은 자리다. 손톱 끝에서 보랏빛이 흐려지고, 피부 쪽으로 갈수록 손에 스민다.",
+    "sold": true
+  },
+  {
+    "en": "Pale mugwort",
+    "ko": "우윳빛이 감도는 쑥색",
+    "hex": "#C2C5AD",
+    "hand": "hands/mugwort.jpg",
+    "note": "풀색이라기보다 마른 쑥을 우려낸 물. 자연광에서는 녹색이 먼저 사라지고, 우윳빛 베이지가 남는다.",
+    "sold": true
+  },
+  {
+    "en": "White peach",
+    "ko": "복숭아빛 백색",
+    "hex": "#E6D7CF",
+    "hand": "hands/peach.jpg",
+    "note": "복숭아 속살에 가까운 백색. 핑크를 말하지 않는다. 큐티클 근처에만 따뜻한 기가 얇게 돈다.",
+    "sold": true
+  },
+  {
+    "en": "Ink veil",
+    "ko": "물에 번진 연한 먹빛",
+    "hex": "#A8AAB3",
+    "hand": "hands/ink.jpg",
+    "note": "검은색이 되기 전에 멈춘 먹. 물에 한 번 풀어 종이 위에 번진 자리다. 두 겹을 올려도 손금이 비친다.",
+    "sold": true
+  },
+  {
+    "en": "Porcelain",
+    "ko": "빛을 머금은 백자",
+    "hex": "#E4E0D4",
+    "hand": "hands/porcelain.jpg",
+    "note": "가장 옅은 백자. 바른 티보다 손톱이 정돈된 인상만 남긴다. 흰 벽 앞에서는 거의 사라지고, 피부 옆에서만 아이보리로 드러난다.",
+    "sold": true
+  },
+  {
+    "en": "Celadon milk",
+    "ko": "우유를 탄 청자",
+    "hex": "#C4D1CB",
+    "hand": "hands/celadon.jpg",
+    "note": "청자 유약에 우유를 한 방울 떨어뜨린 색. 쑥색보다 차갑고, 한지 블루보다 녹색이 남는다. 두 겹에서도 유백색이 먼저 보인다.",
+    "sold": true
+  },
+  {
+    "en": "Reed paper",
+    "ko": "마른 갈대빛",
+    "hex": "#D2C6B4",
+    "hand": "hands/reed.jpg",
+    "note": "볕에 마른 갈대와 한지 사이. 복숭아의 분홍도, 백자의 흰기도 아니다. 손 위에서는 따뜻한 베이지로만 남는다.",
+    "sold": true
+  },
+  {
+    "en": "Dried persimmon",
+    "ko": "볕에 마른 감",
+    "hex": "#C9A08C",
+    "hand": "hands/persimmon.jpg",
+    "note": "볕에 말린 감껍질의 살구빛. 복숭아보다 따뜻하고, 갈대보다 붉다. 한 겹은 살색에 가깝고, 두 겹에서 감빛이 앉는다.",
+    "sold": true
+  },
+  {
+    "en": "Faded plum",
+    "ko": "물이 빠진 자두",
+    "hex": "#CDB8B6",
+    "hand": "hands/plum.jpg",
+    "note": "자두를 물에 오래 담가 색이 빠진 자리. 연보라보다 따뜻하고, 복숭아보다 건조하다. 손 위에서는 분홍을 말하지 않는다.",
+    "sold": true
+  },
+  {
+    "en": "Window water",
+    "ko": "창가의 물빛",
+    "hex": "#C9D4D6",
+    "hand": "hands/hanji.jpg",
+    "note": "유리에 닿기 직전의 물. 하늘보다 희고, 한지보다 맑다. 한 겹은 거의 투명하고, 두 겹에서 창빛이 앉는다.",
+    "sold": true
+  },
+  {
+    "en": "Lifted fog",
+    "ko": "걷힌 안개",
+    "hex": "#D5D8DA",
+    "hand": "hands/porcelain.jpg",
+    "note": "아침 안개가 한 뼘 걷힌 자리. 백자보다 차갑고, 먹보다는 밝다. 손 위에서는 회색을 말하지 않는다.",
+    "sold": true
+  },
+  {
+    "en": "Rain stone",
+    "ko": "비 갠 돌",
+    "hex": "#B7BCC2",
+    "hand": "hands/ink.jpg",
+    "note": "비가 그친 뒤의 돌. 먹보다 단단하고, 한지보다 낮다. 두 겹에서도 돌의 결이 먼저 보인다.",
+    "sold": true
+  },
+  {
+    "en": "Shade grass",
+    "ko": "그늘의 풀",
+    "hex": "#B7C0AE",
+    "hand": "hands/mugwort.jpg",
+    "note": "그늘에 둔 풀. 쑥보다 어둡고, 청자보다 노랗다. 자연광에서는 녹색이 먼저 사그라든다.",
+    "sold": true
+  },
+  {
+    "en": "Pale apricot",
+    "ko": "옅은 살구",
+    "hex": "#E4CFC4",
+    "hand": "hands/peach.jpg",
+    "note": "살구 껍질의 가장 옅은 면. 복숭아보다 노랗고, 감보다 밝다. 큐티클 근처에만 온기가 돈다.",
+    "sold": true
+  },
+  {
+    "en": "Dried rose",
+    "ko": "마른 장미",
+    "hex": "#CDB4B0",
+    "hand": "hands/plum.jpg",
+    "note": "시든 장미의 마른 가장자리. 자두보다 따뜻하고, 감보다 건조하다. 분홍을 말하기 전에 멈춘다.",
+    "sold": true
+  },
+  {
+    "en": "Evening smoke",
+    "ko": "저녁 연기",
+    "hex": "#B4AEB6",
+    "hand": "hands/violet.jpg",
+    "note": "해가 진 뒤의 연기. 연보라보다 회색이 많고, 먹보다 따뜻하다. 두 겹에서도 손금이 비친다.",
+    "sold": true
+  },
+  {
+    "en": "Washed sky",
+    "ko": "씻긴 하늘",
+    "hex": "#C3D0D8",
+    "hand": "hands/celadon.jpg",
+    "note": "비에 씻긴 낮은 하늘. 한지보다 파랗고, 창가의 물보다 맑다. 한 겹은 거의 맨손이다.",
+    "sold": true
+  },
+  {
+    "en": "Sun edge",
+    "ko": "햇살 가장자리",
+    "hex": "#E6D9C8",
+    "hand": "hands/reed.jpg",
+    "note": "볕이 벽에 닿다 만 자리. 갈대보다 밝고, 백자보다 따뜻하다. 손 위에서는 노란기를 숨긴다.",
+    "sold": true
+  },
+  {
+    "en": "Old linen",
+    "ko": "오래된 린넨",
+    "hex": "#DDD6CB",
+    "hand": "hands/porcelain.jpg",
+    "note": "여러 번 세탁한 린넨. 백자보다 따뜻하고, 갈대보다 희다. 바른 티보다 결만 남는다.",
+    "sold": true
+  },
+  {
+    "en": "Early dawn",
+    "ko": "이른 새벽",
+    "hex": "#D8DDE2",
+    "hand": "hands/porcelain.jpg",
+    "note": "해가 뜨기 직전의 하늘. 백자보다 차갑고, 안개보다 맑다. 한 겹은 거의 사라지고, 두 겹에서 새벽이 앉는다.",
+    "sold": true
+  },
+  {
+    "en": "Sea fog",
+    "ko": "바다 안개",
+    "hex": "#B9C7C9",
+    "hand": "hands/celadon.jpg",
+    "note": "바다 위에 낮게 깔린 안개. 청자보다 희고, 한지보다 녹빛이 남는다. 손 위에서는 물기를 말하지 않는다.",
+    "sold": true
+  },
+  {
+    "en": "Spring moss",
+    "ko": "봄 이끼",
+    "hex": "#C5CBB4",
+    "hand": "hands/mugwort.jpg",
+    "note": "이른 봄의 이끼. 쑥보다 밝고, 그늘의 풀보다 노랗다. 자연광에서는 녹색이 한 톤 옅다.",
+    "sold": true
+  },
+  {
+    "en": "Peach pit",
+    "ko": "복숭아 씨",
+    "hex": "#E0C8BC",
+    "hand": "hands/peach.jpg",
+    "note": "복숭아 씨의 마른 결. 살구보다 건조하고, 갈대보다 붉다. 큐티클 근처에만 온기가 돈다.",
+    "sold": true
+  },
+  {
+    "en": "Cloudy lilac",
+    "ko": "흐린 라일락",
+    "hex": "#C8BFC8",
+    "hand": "hands/violet.jpg",
+    "note": "구름에 가린 라일락. 연보라보다 희고, 연기보다 차갑다. 두 겹에서도 보랏빛은 가장자리에만 남는다.",
+    "sold": true
+  }
+]

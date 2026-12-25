@@ -2,8 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>erina 장바구니</title>
+<title>erina 장바구니</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina 장바구니"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/cart.html"><meta property="og:image" content="https://erina-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina 장바구니"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -13,7 +14,6 @@
 <header>
   <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
   <nav>
-    <a href="index.html#colors">colours</a>
     <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
     <span id="auth-slot"></span>
   </nav>
@@ -22,11 +22,11 @@
   <h1>장바구니</h1>
   <p id="empty" class="note">담긴 색이 없습니다.</p>
   <div id="lines"></div>
-  <p class="note">결제 정보는 받지 않습니다. 구매하면 이 주문이 마이페이지에 남습니다.</p>
+  <p class="note">로그인 없이 비회원으로 구매할 수 있습니다. 배송지와 결제는 다음 화면에서 이어집니다.</p>
   <button class="go" type="button" id="buy">구매하기</button>
 </main>
-<script src="shop.js?v=4"></script>
-<script src="find.js?v=5"></script>
+<script src="shop.js?v=5"></script>
+<script src="find.js?v=6"></script>
 <script>
 const lines = document.getElementById('lines');
 const empty = document.getElementById('empty');
@@ -35,7 +35,7 @@ function render() {
   empty.hidden = rows.length > 0;
   document.getElementById('buy').disabled = !rows.length;
   lines.innerHTML = rows.map(([key, row]) => {
-    const pic = row.custom ? Find.bottle(row.hex) : '<img class="cart-pic" src="bottles/' + row.hex.slice(1).toLowerCase() + '.png" alt="' + row.shade + '">';
+    const pic = row.custom ? Find.bottle(row.hex) : '<img class="cart-pic" src="bottles/' + row.hex.slice(1).toLowerCase() + '.png" alt="' + row.shade + '" onerror="this.outerHTML=Find.bottle(\'' + row.hex + '\')">';
     const tag = (row.custom ? '<br>제작' : '') + (row.finish ? '<br>' + row.finish : '');
     return '<div class="line">' + pic + '<span>' + row.shade + '<br>' + row.ko + tag + '</span><span class="qty"><button type="button" data-key="' + key + '" data-d="-1">−</button>' + row.qty + '<button type="button" data-key="' + key + '" data-d="1">+</button></span><button type="button" data-key="' + key + '" data-d="0">빼기</button></div>';
   }).join('');
@@ -49,9 +49,10 @@ lines.addEventListener('click', e => {
   render();
 });
 document.getElementById('buy').onclick = () => {
-  if (Shop.checkout()) location.href = 'mypage.html';
+  location.href = 'checkout.html';
 };
 render();
 </script>
+<footer><p>@2027 copyright a&amp;a</p><p class="biz"><span>상호 아앤아(a&amp;a)</span><span>대표 Jiun</span><span>서울 서초구 반포대로 333</span><span>02-749-2026</span><span>hello@aanda.seoul</span><span>사업자 832-77-00622</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8327700622" target="_blank" rel="noopener noreferrer">사업자정보확인</a><span>호스팅 Vercel Inc.</span></p></footer>
 </body>
 </html>

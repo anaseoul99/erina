@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erina 주문</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina 주문"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/checkout.html"><meta property="og:image" content="https://erina-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina 주문"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
+  <nav>
+    <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
+    <span id="auth-slot"></span>
+  </nav>
+</header>
+<main>
+  <p class="note" id="kicker">비회원 구매</p>
+  <h1 id="title">로그인 없이 주문합니다.</h1>
+  <p id="empty" class="note" hidden>담긴 색이 없습니다. <a href="index.html">목록으로</a></p>
+  <div id="lines"></div>
+  <form id="form" hidden>
+    <label>이름<input name="name" required autocomplete="name"></label>
+    <label>휴대폰<input name="phone" required inputmode="tel" autocomplete="tel"></label>
+    <label>이메일<input name="email" type="email" required autocomplete="email"></label>
+    <label>우편번호
+      <span class="ziprow">
+        <input name="zip" required readonly placeholder="우편번호">
+        <button type="button" id="find-zip">도로명 검색</button>
+      </span>
+    </label>
+    <label>도로명 주소<input name="addr" required readonly placeholder="도로명 검색으로 입력"></label>
+    <label>상세주소<input name="addr2" required placeholder="동 · 호수" autocomplete="address-line2"></label>
+    <label>배송 메모<input name="memo" placeholder="선택"></label>
+    <p class="note">가격은 아직 없습니다. 카드, 카카오페이, 네이버페이, 토스페이, 계좌이체는 토스페이먼츠 창에서 고릅니다. 카드번호는 여기에 적지 않습니다.</p>
+    <p class="note">토스페이먼츠 상점 키가 없어 결제창은 열리지 않습니다. 주문은 결제 확인 전으로 남습니다.</p>
+    <button type="submit">주문하기</button>
+    <p id="err" class="err" hidden></p>
+  </form>
+</main>
+<div id="zip-pop" class="pop" hidden>
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="zip-title">
+    <div class="pop-bar"><span id="zip-title">도로명 주소 검색</span><button type="button" id="zip-close">닫기</button></div>
+    <div id="zip-frame"></div>
+  </div>
+</div>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="shop.js?v=5"></script>
+<script src="find.js?v=6"></script>
+<script>
+const form = document.getElementById('form');
+const lines = Object.values(Shop.cart());
+const me = Shop.user();
+const member = me ? Shop.members().find(m => m.email === me.email) : null;
+if (me) {
+  document.getElementById('kicker').textContent = '회원 구매';
+  document.getElementById('title').textContent = '배송지를 확인하고 주문합니다.';
+}
+if (!lines.length) {
+  document.getElementById('empty').hidden = false;
+} else {
+  form.hidden = false;
+  document.getElementById('lines').innerHTML = lines.map(row => '<div class="line"><span>' + row.shade + '<br>' + row.ko + (row.finish ? '<br>' + row.finish : '') + '</span><span>' + row.qty + '</span></div>').join('');
+  if (member) {
+    form.name.value = member.name || '';
+    form.phone.value = member.phone || '';
+    form.email.value = member.email || '';
+    form.zip.value = member.zip || '';
+    form.addr.value = member.addr || '';
+    form.addr2.value = member.addr2 || '';
+  }
+}
+const zipPop = document.getElementById('zip-pop');
+const zipFrame = document.getElementById('zip-frame');
+function closeZip() { zipPop.hidden = true; zipFrame.replaceChildren(); }
+function openZip() {
+  zipPop.hidden = false;
+  zipFrame.replaceChildren();
+  if (!window.daum || !daum.Postcode) {
+    zipFrame.textContent = '주소 검색을 열지 못했습니다.';
+    return;
+  }
+  new daum.Postcode({
+    width: '100%',
+    height: '100%',
+    oncomplete(data) {
+      form.zip.value = data.zonecode;
+      form.addr.value = data.roadAddress || data.autoRoadAddress || data.jibunAddress || '';
+      closeZip();
+      form.addr2.focus();
+    }
+  }).embed(zipFrame);
+}
+document.getElementById('find-zip').onclick = openZip;
+form.zip.onclick = openZip;
+document.getElementById('zip-close').onclick = closeZip;
+zipPop.addEventListener('click', e => { if (e.target === zipPop) closeZip(); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const no = Shop.placeOrder({
+    name: form.name.value.trim(),
+    phone: form.phone.value.trim(),
+    email: form.email.value.trim().toLowerCase(),
+    zip: form.zip.value.trim(),
+    addr: form.addr.value.trim(),
+    addr2: form.addr2.value.trim(),
+    memo: form.memo.value.trim()
+  });
+  if (!no) { document.getElementById('err').hidden = false; document.getElementById('err').textContent = '담긴 색이 없습니다.'; return; }
+  location.href = 'order.html?no=' + encodeURIComponent(no);
+});
+</script>
+<footer><p>@2027 copyright a&amp;a</p><p class="biz"><span>상호 아앤아(a&amp;a)</span><span>대표 Jiun</span><span>서울 서초구 반포대로 333</span><span>02-749-2026</span><span>hello@aanda.seoul</span><span>사업자 832-77-00622</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8327700622" target="_blank" rel="noopener noreferrer">사업자정보확인</a><span>호스팅 Vercel Inc.</span></p></footer>
+</body>
+</html>

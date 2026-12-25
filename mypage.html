@@ -2,8 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>erina 마이페이지</title>
+<title>erina 마이페이지</title><meta property="og:type" content="website"><meta property="og:site_name" content="erina"><meta property="og:title" content="erina 마이페이지"><meta property="og:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta property="og:url" content="https://erina-one.vercel.app/mypage.html"><meta property="og:image" content="https://erina-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="erina — The colors in between."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="erina 마이페이지"><meta name="twitter:description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다."><meta name="twitter:image" content="https://erina-one.vercel.app/og.png"><meta name="description" content="선명한 색보다 그 경계에서 번지는 색. erina는 A&amp;A의 시각적 감각 연구에서 출발한 네일 컬러 프로젝트입니다.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -13,34 +14,73 @@
 <header>
   <a class="logo" href="index.html">erina<img src="logo.png" alt=""></a>
   <nav>
-    <a href="index.html#colors">colours</a>
     <a href="cart.html">장바구니 <span data-cart-count>0</span></a>
     <span id="auth-slot"></span>
   </nav>
 </header>
 <main>
   <h1>마이페이지</h1>
-  <p id="who"></p>
+  <form id="profile">
+    <label>이름<input name="name" required></label>
+    <label>이메일<input name="email" readonly></label>
+    <label>휴대폰<input name="phone" required></label>
+    <label class="check"><input type="checkbox" name="news"> 혜택·소식 이메일 수신</label>
+    <button type="submit">저장</button>
+    <p id="saved" class="note" hidden>저장했습니다.</p>
+  </form>
+  <form id="pass">
+    <h1>비밀번호</h1>
+    <label>현재 비밀번호<input name="current" type="password" required autocomplete="current-password"></label>
+    <label>새 비밀번호<input name="next" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button type="submit">비밀번호 바꾸기</button>
+    <p id="pass-msg" class="note" hidden></p>
+  </form>
   <h1>구매 이력</h1>
   <p id="empty" class="note">아직 주문이 없습니다.</p>
   <table id="orders" hidden>
-    <thead><tr><th>시각</th><th>색</th><th>수량</th></tr></thead>
+    <thead><tr><th>주문</th><th>색</th><th>상태</th></tr></thead>
     <tbody></tbody>
   </table>
 </main>
-<script src="shop.js?v=4"></script>
+<script src="shop.js?v=5"></script>
 <script>
 const me = Shop.user();
 if (!me) location.replace('login.html?next=mypage.html');
 else {
-  const member = Shop.members().find(m => m.userId === me.userId);
-  const who = member || me;
-  document.getElementById('who').textContent = [who.name, who.userId, who.email, who.phone, [who.zip, who.addr, who.addr2].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+  const member = Shop.members().find(m => m.userId === me.userId) || me;
+  const profile = document.getElementById('profile');
+  profile.name.value = member.name || '';
+  profile.email.value = member.email || '';
+  profile.phone.value = member.phone || '';
+  profile.news.checked = !!member.news;
+  profile.addEventListener('submit', async e => {
+    e.preventDefault();
+    const message = await Shop.saveProfile({ name: profile.name.value.trim(), phone: profile.phone.value.trim(), news: profile.news.checked });
+    const saved = document.getElementById('saved');
+    saved.hidden = false;
+    saved.textContent = message || '저장했습니다.';
+  });
+  const pass = document.getElementById('pass');
+  pass.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('pass-msg');
+    if (pass.next.value.length < 8 || !/[A-Za-z]/.test(pass.next.value) || !/[0-9]/.test(pass.next.value)) {
+      msg.hidden = false; msg.textContent = '새 비밀번호는 영문과 숫자를 포함해 8자 이상이어야 합니다.'; return;
+    }
+    const message = await Shop.changePass(pass.current.value, pass.next.value);
+    msg.hidden = false;
+    msg.textContent = message || '비밀번호를 바꿨습니다.';
+    if (!message) pass.reset();
+  });
   const rows = Shop.orders().filter(o => (me.userId && o.userId === me.userId) || (me.email && o.email === me.email));
   document.getElementById('empty').hidden = rows.length > 0;
   document.getElementById('orders').hidden = !rows.length;
-  document.querySelector('#orders tbody').innerHTML = rows.map(o => '<tr><td>' + new Date(o.at).toLocaleString('ko-KR', { hour12: false }) + '</td><td><i class="sw" style="background:' + o.hex + '"></i> ' + o.shade + '<br>' + o.ko + (o.finish ? '<br>' + o.finish : '') + '</td><td>' + (o.qty || 1) + '</td></tr>').join('');
+  document.querySelector('#orders tbody').innerHTML = rows.map(o => {
+    const items = o.lines ? o.lines.map(row => row.shade + ' × ' + row.qty).join('<br>') : (o.shade + ' × ' + (o.qty || 1));
+    return '<tr><td>' + (o.no || new Date(o.at).toLocaleString('ko-KR', { hour12: false })) + '</td><td>' + items + '</td><td>' + (o.status || '주문') + '</td></tr>';
+  }).join('');
 }
 </script>
+<footer><p>@2027 copyright a&amp;a</p><p class="biz"><span>상호 아앤아(a&amp;a)</span><span>대표 Jiun</span><span>서울 서초구 반포대로 333</span><span>02-749-2026</span><span>hello@aanda.seoul</span><span>사업자 832-77-00622</span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8327700622" target="_blank" rel="noopener noreferrer">사업자정보확인</a><span>호스팅 Vercel Inc.</span></p></footer>
 </body>
 </html>
